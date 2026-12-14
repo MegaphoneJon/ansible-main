@@ -196,3 +196,6 @@
 [submodule "roles/site-envrc"]
 	path = roles/site-envrc
 	url = https://github.com/MegaphoneJon/ansible-role-site-envrc.git
+[submodule "roles/site-standalone-monitor"]
+	path = roles/site-standalone-monitor
+	url = https://github.com/MegaphoneJon/ansible-role-site-standalone-monitor.git
