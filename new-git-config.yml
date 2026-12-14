@@ -1,5 +1,8 @@
 - hosts: all
   become: "{{ 'no' if run_as_user == ansible_user else 'yes' }}"
+  # deploy_user (and nosudo) are defined in common_vars.
+  roles:
+    - { role: common_vars, tags: always }
   tasks:
   - name: set git remote
     git_config:
@@ -7,7 +10,7 @@
       value: "{{ git_repo_url }}"
       scope: local
       repo: "{{ gitroot }}"
-    become_user: "{{ run_as_user }}"
+    become_user: "{{ deploy_user }}"
 
   - name: set an HTTP git push URL
     git_config:
@@ -15,5 +18,5 @@
       value: "{{ git_repo_push_url }}"
       scope: local
       repo: "{{ gitroot }}"
-    become_user: "{{ run_as_user }}"
+    become_user: "{{ deploy_user }}"
     when: (env == 'Test' or env == 'Live')
